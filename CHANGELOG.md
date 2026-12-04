@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Fixed
+- `lineage`, `impact` and `drift` with `--models` pointing to a file (`--models daily_revenue.sql`) say `<path> is a file, not a folder` with a `next_step` to pass the folder that holds the models (or `--manifest`), instead of "Models folder not found". A path that does not exist keeps "Models folder not found". Thanks to @Alkhanizi-hashem! (#284, #285)
 - `top --file` with an export that is not UTF-8 (for example Excel "CSV (Windows-1252)" or Latin-1) gives `status: error` with `<file> is not UTF-8 text (byte 0xe9 at position 22)` and a `next_step` to save it as "CSV UTF-8", instead of a raw codec error with "Check the arguments."; a UTF-8 file with a byte order mark works as before. Thanks to @Beehtrix! (#263, #264)
 - `lint --write-baseline PATH` that is a folder or sits in a folder that does not exist gives `could not write the baseline file: ...` with the path, `status: error` and exit 1, instead of a raw `[Errno ...]` message, like `-o PATH`. Missing folders are not created. Thanks to @techkayacodes! (#262, #265)
 - `audit verify` reports a non-UTF-8 byte in `audit.jsonl` as a damaged line (`audit.jsonl line N is not UTF-8 text`, `status: fail`, exit 4) and keeps checking the other lines, instead of stopping with a raw codec error. Thanks to @Divyanshgupta2580! (#271, #272)
